@@ -41,68 +41,16 @@ test('offsetAt should handle position at end of line', () => {
   expect(result).toBe(5)
 })
 
-test('positionAt should calculate correct position for single line', () => {
-  const textDocument = {
-    lines: ['hello world'],
-  }
-  const result = TextDocument.positionAt(textDocument, 5)
-  expect(result).toEqual({ columnIndex: 5, rowIndex: 0 })
-})
-
-test('positionAt should calculate correct position for multi-line document', () => {
-  const textDocument = {
-    lines: ['hello', 'world', 'test'],
-  }
-  const result = TextDocument.positionAt(textDocument, 8)
-  expect(result).toEqual({ columnIndex: 2, rowIndex: 1 })
-})
-
-test('positionAt should handle offset at line boundary', () => {
-  const textDocument = {
-    lines: ['hello', 'world'],
-  }
-  const result = TextDocument.positionAt(textDocument, 6)
-  expect(result).toEqual({ columnIndex: 0, rowIndex: 1 })
-})
-
-test('positionAt should handle offset beyond document length', () => {
-  const textDocument = {
-    lines: ['hello', 'world'],
-  }
-  const result = TextDocument.positionAt(textDocument, 20)
-  expect(result).toEqual({ columnIndex: -8, rowIndex: 2 })
-})
-
-test('positionAt should handle empty document', () => {
-  const textDocument = {
-    lines: [],
-  }
-  const result = TextDocument.positionAt(textDocument, 5)
-  expect(result).toEqual({ columnIndex: -5, rowIndex: 0 })
-})
-
-test('positionAt should handle offset at end of document', () => {
-  const textDocument = {
-    lines: ['hello', 'world'],
-  }
-  const result = TextDocument.positionAt(textDocument, 12)
-  expect(result).toEqual({ columnIndex: 0, rowIndex: 2 })
-})
-
-test('positionAt should handle offset in middle of line', () => {
-  const textDocument = {
-    lines: ['hello world', 'test example'],
-  }
-  const result = TextDocument.positionAt(textDocument, 7)
-  expect(result).toEqual({ columnIndex: 7, rowIndex: 0 })
-})
-
-test('positionAt should handle offset at start of second line', () => {
-  const textDocument = {
-    lines: ['hello', 'world'],
-  }
-  const result = TextDocument.positionAt(textDocument, 6)
-  expect(result).toEqual({ columnIndex: 0, rowIndex: 1 })
+test.each([
+  { expected: { columnIndex: 5, rowIndex: 0 }, lines: ['hello world'], offset: 5 },
+  { expected: { columnIndex: 2, rowIndex: 1 }, lines: ['hello', 'world', 'test'], offset: 8 },
+  { expected: { columnIndex: 0, rowIndex: 1 }, lines: ['hello', 'world'], offset: 6 },
+  { expected: { columnIndex: -8, rowIndex: 2 }, lines: ['hello', 'world'], offset: 20 },
+  { expected: { columnIndex: -5, rowIndex: 0 }, lines: [], offset: 5 },
+  { expected: { columnIndex: 0, rowIndex: 2 }, lines: ['hello', 'world'], offset: 12 },
+  { expected: { columnIndex: 7, rowIndex: 0 }, lines: ['hello world', 'test example'], offset: 7 },
+] as const)('positionAt maps offset $offset to $expected', ({ expected, lines, offset }) => {
+  expect(TextDocument.positionAt({ lines }, offset)).toEqual(expected)
 })
 
 test('getSelectionText: start.rowIndex out of bounds', () => {

@@ -2,9 +2,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'viewlet.editor-rename-undo'
 
+// Requires the integrated editor undo history to record extension-provided workspace edits.
 export const skip = 1
 
-export const test: Test = async ({ Editor, Extension, FileSystem, Main, Workspace }) => {
+export const test: Test = async ({ Command, Editor, Extension, FileSystem, Main }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.rename-provider')
   await Extension.addWebExtension(extensionUri)
@@ -14,7 +15,7 @@ export const test: Test = async ({ Editor, Extension, FileSystem, Main, Workspac
     `let x = 1
 `,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(`${tmpDir}/file.rename-provider`)
   await Editor.setCursor(0, 4)
   await Editor.rename2('y')

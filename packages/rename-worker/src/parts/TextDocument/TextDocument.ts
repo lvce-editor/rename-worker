@@ -1,6 +1,20 @@
 import * as Assert from '../Assert/Assert.ts'
 
-export const offsetAt = (textDocument: any, positionRowIndex: number, positionColumnIndex: number): number => {
+export interface LineDocument {
+  readonly lines: readonly string[]
+}
+
+export interface Position {
+  readonly columnIndex: number
+  readonly rowIndex: number
+}
+
+export interface Selection {
+  readonly end: Position
+  readonly start: Position
+}
+
+export const offsetAt = (textDocument: LineDocument, positionRowIndex: number, positionColumnIndex: number): number => {
   Assert.object(textDocument)
   Assert.number(positionRowIndex)
   Assert.number(positionColumnIndex)
@@ -16,7 +30,7 @@ export const offsetAt = (textDocument: any, positionRowIndex: number, positionCo
   return offset
 }
 
-export const positionAt = (textDocument: any, offset: number): any => {
+export const positionAt = (textDocument: LineDocument, offset: number): Position => {
   const { lines } = textDocument
   let rowIndex = 0
   let currentOffset = 0
@@ -41,7 +55,7 @@ export const positionAt = (textDocument: any, offset: number): any => {
   }
 }
 
-export const getSelectionText = (textDocument: any, selection: any): string => {
+export const getSelectionText = (textDocument: LineDocument, selection: Selection): string => {
   const { lines } = textDocument
   const { end, start } = selection
 

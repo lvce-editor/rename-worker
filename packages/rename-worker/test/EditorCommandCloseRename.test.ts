@@ -1,7 +1,7 @@
 import { test, expect } from '@jest/globals'
 import * as EditorCommandCloseRename from '../src/parts/EditorCommandClose/EditorCommandCloseRename.js'
 
-test('closeRename removes rename widget and sets focused', async () => {
+test('closeRename removes rename widget and sets focused', () => {
   const editor = {
     selections: [0, 0],
     widgets: [
@@ -10,7 +10,7 @@ test('closeRename removes rename widget and sets focused', async () => {
       { id: 2, type: 'another' },
     ],
   }
-  const result = await EditorCommandCloseRename.closeRename(editor)
+  const result = EditorCommandCloseRename.closeRename(editor)
   expect(result.widgets).toEqual([
     { id: 1, type: 'other' },
     { id: 2, type: 'another' },
@@ -18,7 +18,7 @@ test('closeRename removes rename widget and sets focused', async () => {
   expect(result.focused).toBe(true)
 })
 
-test('closeRename returns editor unchanged if no rename widget', async () => {
+test('closeRename returns editor unchanged if no rename widget', () => {
   const editor = {
     selections: [0, 0],
     widgets: [
@@ -26,6 +26,6 @@ test('closeRename returns editor unchanged if no rename widget', async () => {
       { id: 2, type: 'another' },
     ],
   }
-  const result = await EditorCommandCloseRename.closeRename(editor)
+  const result = EditorCommandCloseRename.closeRename(editor)
   expect(result).toBe(editor)
 })

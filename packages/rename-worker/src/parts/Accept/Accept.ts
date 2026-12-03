@@ -10,7 +10,7 @@ export const accept = async (state: RenameState): Promise<RenameState> => {
   const offset = await GetOffsetAtCursor.getOffsetAtCursor(parentUid)
   try {
     const result = await ExtensionManagementRename.executeRenameProvider(parentUid, editorLanguageId, offset, newValue, applicationId)
-    await ApplyWorkspaceEdit.applyWorkspaceEdit(parentUid, result.edits)
+    await ApplyWorkspaceEdit.applyWorkspaceEdit(parentUid, result!.edits)
     return close(state)
   } catch (error) {
     await Logger.error(error)

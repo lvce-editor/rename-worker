@@ -1,22 +1,9 @@
 import { test, expect } from '@jest/globals'
 import * as ApplyRender from '../src/parts/ApplyRender/ApplyRender.js'
+import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.js'
 
-const makeRenameState = (uid: number): any => ({
-  focused: false,
-  focusedIndex: 0,
-  height: 0,
-  newValue: '',
-  oldValue: '',
-  parentUid: 0,
-  selectionEnd: 0,
-  selectionStart: 0,
-  uid,
-  version: 1,
-  width: 0,
-  x: 0,
-  y: 0,
-})
+const makeRenameState = (uid: number): ReturnType<typeof createDefaultState> => ({ ...createDefaultState(), parentUid: 0, uid, version: 1 })
 
 test('applyRender returns empty array for empty diffResult', () => {
   const oldState = makeRenameState(1)
