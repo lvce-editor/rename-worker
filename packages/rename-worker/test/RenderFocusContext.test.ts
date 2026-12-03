@@ -1,9 +1,10 @@
 import { test, expect } from '@jest/globals'
+import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { renderFocusContext } from '../src/parts/RenderFocusContext/RenderFocusContext.ts'
 
 test('renderFocusContext', () => {
-  const oldState = {} as any
-  const newState = {} as any
+  const oldState = createDefaultState()
+  const newState = createDefaultState()
   const result = renderFocusContext(oldState, newState)
   expect(result).toEqual(['Viewlet.setFocusContext', expect.anything()])
 })

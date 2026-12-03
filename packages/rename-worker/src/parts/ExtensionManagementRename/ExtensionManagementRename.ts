@@ -2,17 +2,22 @@ import { VError } from '@lvce-editor/verror'
 import * as EditorWorker from '../EditorWorker/EditorWorker.ts'
 import * as ExtensionManagementWorker from '../ExtensionManagementWorker/ExtensionManagementWorker.ts'
 
-const validateResult = (renameResult: any): string => {
+interface RenameProviderResult {
+  readonly canRename?: boolean
+  readonly edits: readonly { readonly edits: readonly unknown[]; readonly uri: string }[]
+}
+
+const validateResult = (renameResult: unknown): string => {
   if (renameResult === null || renameResult === undefined) {
     return ''
   }
   if (typeof renameResult !== 'object') {
     return 'rename result must be of type object'
   }
-  if (typeof renameResult.canRename !== 'boolean') {
+  if (!('canRename' in renameResult) || typeof renameResult.canRename !== 'boolean') {
     return `renameResult.canRename must be of type boolean`
   }
-  if (!Array.isArray(renameResult.edits)) {
+  if (!('edits' in renameResult) || !Array.isArray(renameResult.edits)) {
     return `renameResult.edits must be of type array`
   }
   for (const item of renameResult.edits) {
@@ -38,7 +43,7 @@ export const executeRenameProvider = async (
   offset: number,
   newName: string,
   applicationId?: string,
-): Promise<any> => {
+): Promise<RenameProviderResult | null> => {
   const [text, uri] = await Promise.all([EditorWorker.invoke('Editor.getText', editorUid), EditorWorker.invoke('Editor.getUri', editorUid)])
   const textDocument = {
     documentId: editorUid,
@@ -60,7 +65,7 @@ export const executeRenameProvider = async (
     if (validationError) {
       throw new Error(`invalid rename result: ${validationError}`)
     }
-    return renameResult
+    return renameResult as RenameProviderResult | null
   } catch (error) {
     throw new VError(error, 'Failed to execute rename provider')
   }

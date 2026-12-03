@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'viewlet.editor-rename-error'
 
-export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.rename-provider-error')
   await Extension.addWebExtension(extensionUri)
@@ -12,7 +12,7 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
     `let x = 1
 `,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(`${tmpDir}/file.rename-error`)
   await Editor.setCursor(0, 4)
 

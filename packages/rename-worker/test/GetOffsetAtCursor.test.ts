@@ -6,7 +6,7 @@ test.skip('getOffsetAtCursor returns correct offset for single line', () => {
     lines: ['hello world'],
     selections: [0, 5],
   }
-  // @ts-ignore
+  // @ts-expect-error This legacy fixture supplies an editor object to the numeric editor UID API.
   const result = GetOffsetAtCursor.getOffsetAtCursor(editor)
   expect(result).toBe(5)
 })

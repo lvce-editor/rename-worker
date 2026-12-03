@@ -1,11 +1,24 @@
 import * as EditOrigin from '../EditOrigin/EditOrigin.ts'
 import * as TextDocument from '../TextDocument/TextDocument.ts'
 
-export const getRenameChanges = (editor: any, result: any): readonly any[] => {
+interface RenameChange {
+  readonly deleted: string
+  readonly end: TextDocument.Position
+  readonly inserted: readonly (string | undefined)[]
+  readonly origin: string
+  readonly start: TextDocument.Position
+}
+
+interface RenameEdits {
+  readonly edits?: readonly { readonly deleted: number; readonly offset: number }[]
+  readonly inserted?: string
+}
+
+export const getRenameChanges = (editor: TextDocument.LineDocument, result: RenameEdits | null | undefined): readonly RenameChange[] => {
   if (!result?.edits) {
     return []
   }
-  const changes: any[] = []
+  const changes: RenameChange[] = []
   for (const edit of result.edits) {
     const position = TextDocument.positionAt(editor, edit.offset)
     const start = position
@@ -15,7 +28,6 @@ export const getRenameChanges = (editor: any, result: any): readonly any[] => {
     }
     const selection = { end, start }
     changes.push({
-      // @ts-ignore
       deleted: TextDocument.getSelectionText(editor, selection),
       end,
       inserted: [result.inserted],
