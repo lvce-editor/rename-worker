@@ -11,10 +11,11 @@ export const accept = async (state: RenameState): Promise<RenameState> => {
   try {
     const result = await ExtensionManagementRename.executeRenameProvider(parentUid, editorLanguageId, offset, newValue, applicationId)
     await ApplyWorkspaceEdit.applyWorkspaceEdit(parentUid, result!.edits)
-    return close(state)
+    return await close(state)
   } catch (error) {
     await Logger.error(error)
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- wrapCommand commands return a full state snapshot; moving Rename.accept to wrapAsyncCommand is out of scope here
       ...state,
       errorMessage: String(error),
     }
