@@ -5,7 +5,7 @@ export const name = 'viewlet.editor-rename-apply-invalid-document-uri'
 // This scenario expects the legacy workspace-edit error from the integrated editor for an invalid document URI.
 export const skip = 1
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.rename-provider-apply-invalid-document-uri')
   await Extension.addWebExtension(extensionUri)
@@ -15,7 +15,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     `let x = 1
 `,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/file.rename-apply-invalid-document-uri`)
   await Editor.setCursor(0, 4)
 

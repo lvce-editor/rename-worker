@@ -4,7 +4,7 @@ export const name = 'viewlet.editor-cannot-rename'
 
 // export const skip = true
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.rename-provider')
   await Extension.addWebExtension(extensionUri)
@@ -14,7 +14,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     `let x = 1
 `,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/file.rename-provider`)
   await Editor.setCursor(0, 5)
 
