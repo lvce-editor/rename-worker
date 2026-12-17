@@ -1,8 +1,12 @@
-import { test, expect } from '@jest/globals'
+import { beforeEach, test, expect } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.js'
 import * as RenameStates from '../src/parts/RenameStates/RenameStates.js'
 import * as Render2 from '../src/parts/Render2/Render2.js'
+
+beforeEach(() => {
+  RenameStates.clear()
+})
 
 const makeRenameState = (uid: number): ReturnType<typeof createDefaultState> => ({ ...createDefaultState(), parentUid: 0, uid, version: 1 })
 

@@ -15,6 +15,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     `let x = 1
 `,
   )
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
   await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(`${tmpDir}/file.rename-apply-invalid-document-uri`)
   await Editor.setCursor(0, 4)
