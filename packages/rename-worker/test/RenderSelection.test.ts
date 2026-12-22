@@ -14,5 +14,5 @@ test('renderSelection returns correct command', () => {
 
   const result = renderSelection(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setSelectionByName', 123, InputName.Rename, 5, 10])
+  expect(result).toStrictEqual(['Viewlet.setSelectionByName', 123, InputName.Rename, 5, 10])
 })

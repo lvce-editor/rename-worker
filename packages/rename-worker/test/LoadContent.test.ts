@@ -30,7 +30,7 @@ test('loadContent - with word at cursor', async () => {
 
   const state = createDefaultState()
   const result = await loadContent(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     focused: true,
     height: 80,

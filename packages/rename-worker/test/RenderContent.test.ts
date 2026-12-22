@@ -6,5 +6,5 @@ test('renderContent', () => {
   const oldState = createDefaultState()
   const newState = createDefaultState()
   const result = renderContent(oldState, newState)
-  expect(result).toEqual(['Viewlet.setDom2', newState.uid, expect.anything()])
+  expect(result).toStrictEqual(['Viewlet.setDom2', newState.uid, expect.anything()])
 })

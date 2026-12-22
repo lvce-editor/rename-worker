@@ -27,5 +27,5 @@ test('render2 returns empty array for empty diffResult', () => {
   RenameStates.set(uid, oldState, newState)
   const diffResult: number[] = []
   const result = Render2.render2(uid, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

@@ -11,5 +11,5 @@ test('renderUid routes input events to the parent editor', () => {
     uid: 123,
   }
 
-  expect(RenderUid.renderUid(oldState, newState)).toEqual([RenderMethod.SetUid, 123, 456])
+  expect(RenderUid.renderUid(oldState, newState)).toStrictEqual([RenderMethod.SetUid, 123, 456])
 })

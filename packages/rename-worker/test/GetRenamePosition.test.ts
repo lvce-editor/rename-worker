@@ -6,7 +6,7 @@ test('getRenamePosition returns correct bounds', () => {
   const cursorY = 200
   const result = getRenamePosition(cursorX, cursorY)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     height: 80,
     renameX: 100,
     renameY: 210,

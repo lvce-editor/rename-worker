@@ -9,7 +9,7 @@ test('getRenameVirtualDom', () => {
     newValue: 'b',
     oldValue: 'a',
   }
-  expect(GetRenameVirtualDom.getRenameVirtualDom(state)).toEqual([
+  expect(GetRenameVirtualDom.getRenameVirtualDom(state)).toStrictEqual([
     {
       childCount: 2,
       className: 'Viewlet EditorRename',

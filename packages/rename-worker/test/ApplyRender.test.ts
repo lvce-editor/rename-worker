@@ -10,7 +10,7 @@ test('applyRender returns empty array for empty diffResult', () => {
   const newState = makeRenameState(2)
   const diffResult: number[] = []
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender returns array with one command for single diffResult', () => {

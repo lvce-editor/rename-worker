@@ -16,11 +16,11 @@ test('executeRenameProvider calls the isolated rename provider through extension
   })
 
   await expect(executeRenameProvider(12, 'rename-test', 8, 'beta')).resolves.toBe(renameResult)
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['Editor.getText', 12],
     ['Editor.getUri', 12],
   ])
-  expect(extensionManagementRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.executeLanguageProvider',
       'rename',
@@ -46,7 +46,7 @@ test('executeRenameProvider returns no edits when no provider is found', async (
     'Extensions.executeLanguageProvider': () => ({ found: false }),
   })
 
-  await expect(executeRenameProvider(1, 'plaintext', 0, 'beta')).resolves.toEqual({ edits: [] })
+  await expect(executeRenameProvider(1, 'plaintext', 0, 'beta')).resolves.toStrictEqual({ edits: [] })
 })
 
 test('executeRenameProvider validates isolated provider results', async () => {
@@ -79,7 +79,7 @@ test('application rename requests retain the owner of the editor being renamed',
     'Extensions.invokeForApplication': () => ({ found: true, result: renamed }),
   })
   await expect(executeRenameProvider(12, 'plaintext', 5, 'shade', 'preview')).resolves.toBe(renamed)
-  expect(management.invocations).toEqual([
+  expect(management.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'preview',
