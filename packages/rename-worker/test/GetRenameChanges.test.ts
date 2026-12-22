@@ -5,7 +5,7 @@ test('getRenameChanges - no edits', () => {
   const editor = {}
   // @ts-expect-error No document lines are read when the provider returns no edits.
   const result = getRenameChanges(editor, {})
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getRenameChanges - with edits', () => {

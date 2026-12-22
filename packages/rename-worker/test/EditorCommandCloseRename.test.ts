@@ -11,7 +11,7 @@ test('closeRename removes rename widget and sets focused', () => {
     ],
   }
   const result = EditorCommandCloseRename.closeRename(editor)
-  expect(result.widgets).toEqual([
+  expect(result.widgets).toStrictEqual([
     { id: 1, type: 'other' },
     { id: 2, type: 'another' },
   ])

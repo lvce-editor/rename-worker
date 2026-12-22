@@ -14,5 +14,5 @@ test('renderValue returns correct command', () => {
 
   const result = renderValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 123, InputName.Rename, 'test-value'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 123, InputName.Rename, 'test-value'])
 })

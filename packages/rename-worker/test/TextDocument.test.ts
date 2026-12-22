@@ -50,7 +50,7 @@ test.each([
   { expected: { columnIndex: 0, rowIndex: 2 }, lines: ['hello', 'world'], offset: 12 },
   { expected: { columnIndex: 7, rowIndex: 0 }, lines: ['hello world', 'test example'], offset: 7 },
 ] as const)('positionAt maps offset $offset to $expected', ({ expected, lines, offset }) => {
-  expect(TextDocument.positionAt({ lines }, offset)).toEqual(expected)
+  expect(TextDocument.positionAt({ lines }, offset)).toStrictEqual(expected)
 })
 
 test('getSelectionText: start.rowIndex out of bounds', () => {

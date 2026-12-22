@@ -26,7 +26,7 @@ const makeRenameState = (overrides: Partial<RenameState> = {}): RenameState => (
 test('diff returns empty array when states are identical', () => {
   const state = makeRenameState()
   const result = Diff.diff(state, state)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff returns numbers when states have different content', () => {

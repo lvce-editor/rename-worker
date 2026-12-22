@@ -12,6 +12,6 @@ test('close', async () => {
 
   const state = { ...createDefaultState(), parentUid: 1 }
   const result = await close(state)
-  expect(mockRpc.invocations).toEqual([['Editor.closeWidget2', 1, expect.any(Number), 'Rename', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.closeWidget2', 1, expect.any(Number), 'Rename', 0]])
   expect(result).toBe(state)
 })

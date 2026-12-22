@@ -8,5 +8,5 @@ test('renderFocus returns correct command', () => {
 
   const result = renderFocus(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusSelector', 123, '.RenameInputBox'])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 123, '.RenameInputBox'])
 })

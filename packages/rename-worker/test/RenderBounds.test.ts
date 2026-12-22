@@ -16,5 +16,5 @@ test('renderBounds returns correct command', () => {
 
   const result = renderBounds(oldState, newState)
 
-  expect(result).toEqual([RenderMethod.SetBounds, 123, 100, 200, 300, 400])
+  expect(result).toStrictEqual([RenderMethod.SetBounds, 123, 100, 200, 300, 400])
 })
