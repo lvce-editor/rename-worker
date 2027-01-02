@@ -5,12 +5,12 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "e2e": "node ./node_modules/@lvce-editor/test-with-playwright/bin/test-with-playwright.js  --only-extension=. --test-path=. --reuse-page",
-    "e2e:headless": "node ./node_modules/@lvce-editor/test-with-playwright/bin/test-with-playwright.js  --only-extension=. --test-path=. --headless --reuse-page",
+    "e2e": "node ../../node_modules/@lvce-editor/test-with-playwright/bin/test-with-playwright.js  --only-extension=. --test-path=. --reuse-page",
+    "e2e:headless": "node ../../node_modules/@lvce-editor/test-with-playwright/bin/test-with-playwright.js  --only-extension=. --test-path=. --headless --reuse-page",
     "type-check": "tsc"
   },
   "devDependencies": {
     "@lvce-editor/api": "^8.74.0",
-    "@lvce-editor/test-with-playwright": "^22.8.1"
+    "@lvce-editor/test-with-playwright": "22.51.2"
   }
 }
