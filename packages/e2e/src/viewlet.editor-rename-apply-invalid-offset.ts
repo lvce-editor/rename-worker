@@ -2,17 +2,17 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'viewlet.editor-rename-apply-invalid-offset'
 
-export const test: Test = async ({ Command, Editor, Extension, FileSystem, Main }) => {
+export const test: Test = async ({ Editor, Extension, FileSystem, Main, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.rename-provider-apply-invalid-offset')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/file.rename-apply-invalid-offset`,
     `let x = 1
 `,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/file.rename-apply-invalid-offset`)
   await Editor.setCursor(0, 4)
 
